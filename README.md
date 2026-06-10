@@ -1,178 +1,123 @@
 # Coderr Backend
 
 <p align="center">
-  <img src="assets/logo_coderr.svg" width="150"/>
+  <img src="assets/logo_coderr.svg" alt="Coderr Logo" width="160">
 </p>
 
-## 🚀 About the Project
+Coderr is a Django REST Framework backend for a freelance marketplace. It provides authentication, role-based profiles, offers, orders, reviews, and landing-page statistics for the matching frontend.
 
-Coderr is the backend of a freelancer developer platform. The frontend was already developed, and the goal of this project is to implement the backend logic and connect both parts into a fully working application.
+## Tech Stack
 
-The backend provides a REST API for all core platform features such as authentication, user profiles, offers, orders, reviews, and general platform data.
+- Python
+- Django
+- Django REST Framework
+- Token authentication
+- django-filter
+- django-cors-headers
+- SQLite for local development
+- WhiteNoise for static files
 
----
-
-## ✨ Features
-
-* User registration and login
-* Authentication system
-* User profile management
-* Offer creation and management
-* Order system
-* Review system
-* Base information endpoint
-* REST API for frontend integration
-
----
-
-## 🛠️ Tech Stack
-
-* Python
-* Django
-* Django REST Framework
-* SQLite / PostgreSQL
-* Git & GitHub
-
----
-
-## 🌐 API Endpoints
-
-### 🔐 Authentication
-
-* `POST /api/registration/` — Register a new user
-* `POST /api/login/` — Log in a user
-
----
-
-### 📦 Offers
-
-* `GET /api/offers/` — Get all offers
-
-* `POST /api/offers/` — Create a new offer
-
-* `GET /api/offers/<id>/` — Get a specific offer
-
-* `PUT /api/offers/<id>/` — Update an offer
-
-* `PATCH /api/offers/<id>/` — Partially update an offer
-
-* `DELETE /api/offers/<id>/` — Delete an offer
-
-* `GET /api/offerdetails/<id>/` — Get pricing tier details
-
----
-
-### 🛒 Orders
-
-* `GET /api/orders/` — Get all orders
-
-* `POST /api/orders/` — Create a new order
-
-* `GET /api/orders/<id>/` — Get a specific order
-
-* `PUT /api/orders/<id>/` — Update an order
-
-* `DELETE /api/orders/<id>/` — Delete an order
-
-* `GET /api/order-count/<business_user_id>/` — Get active orders count
-
-* `GET /api/completed-order-count/<business_user_id>/` — Get completed orders count
-
----
-
-### 👤 Profile
-
-* `GET /api/profile/<user_id>/` — Get user profile
-
-* `PUT /api/profile/<user_id>/` — Update profile
-
-* `PATCH /api/profile/<user_id>/` — Partially update profile
-
-* `GET /api/profiles/business/` — Get all business profiles
-
-* `GET /api/profiles/customer/` — Get all customer profiles
-
----
-
-### ⭐ Reviews
-
-* `GET /api/reviews/` — Get all reviews
-* `POST /api/reviews/` — Create a review
-* `GET /api/reviews/<id>/` — Get a specific review
-* `PUT /api/reviews/<id>/` — Update a review
-* `DELETE /api/reviews/<id>/` — Delete a review
-
----
-
-### ℹ️ Base Info
-
-* `GET /api/base-info/` — Get platform base information
-
----
-
-## ⚙️ Installation
+## Setup
 
 ```bash
-git clone https://github.com/your-username/coderr-backend.git
-cd coderr-backend
+python -m venv env
+env\Scripts\activate
 pip install -r requirements.txt
 python manage.py migrate
 python manage.py runserver
 ```
 
-Server runs on:
-http://127.0.0.1:5500/
+The local API runs at:
 
----
-
-## 🔐 Environment Variables
-
-Create a `.env` file in the root directory:
-
-```
-SECRET_KEY=your-secret-key
-DEBUG=True
+```text
+http://127.0.0.1:8000/api/
 ```
 
-Make sure `.env` is in `.gitignore`.
+## Environment Variables
 
----
+Create a local `.env` file in the project root:
 
-## 📁 Project Structure
-
-```
-project/
- ├── core/
- |  ├──settings.py
- |  ├──urls.py
- |  ├──views.py
- |  ├──wsgi.py
- |  └──asgi.py
- ├── auth_app/
- ├── offers_app/
- ├── orders_app/
- ├── reviews_app/
- ├── profile_app/
- ├── manage.py
- ├── README.md
- └── requirements.txt
+```env
+SECRET_KEY=replace-with-a-long-random-secret
+DEBUG=False
+SECURE_SSL_REDIRECT=True
+SESSION_COOKIE_SECURE=True
+CSRF_COOKIE_SECURE=True
+SECURE_HSTS_SECONDS=31536000
+SECURE_HSTS_INCLUDE_SUBDOMAINS=True
+SECURE_HSTS_PRELOAD=True
 ```
 
----
+For local development you can set `DEBUG=True` and disable the HTTPS-only settings.
 
-## 🚧 Status
+## API Overview
 
-This project is part of a full-stack application and is actively in development.
+### Authentication
 
----
+- `POST /api/registration/`
+- `POST /api/login/`
 
-## 👨‍💻 Author
+### Profiles
 
-Your Name
-GitHub: https://github.com/Takoua852/
+- `GET /api/profile/<user_id>/`
+- `PATCH /api/profile/<user_id>/`
+- `GET /api/profiles/business/`
+- `GET /api/profiles/customer/`
 
----
+### Offers
 
-## 📄 License
+- `GET /api/offers/`
+- `POST /api/offers/`
+- `GET /api/offers/<id>/`
+- `PATCH /api/offers/<id>/`
+- `DELETE /api/offers/<id>/`
+- `GET /api/offerdetails/<id>/`
 
-This project is for educational purposes.
+### Orders
+
+- `GET /api/orders/`
+- `POST /api/orders/`
+- `GET /api/orders/<id>/`
+- `PATCH /api/orders/<id>/`
+- `DELETE /api/orders/<id>/`
+- `GET /api/order-count/<business_user_id>/`
+- `GET /api/completed-order-count/<business_user_id>/`
+
+### Reviews
+
+- `GET /api/reviews/`
+- `POST /api/reviews/`
+- `GET /api/reviews/<id>/`
+- `PATCH /api/reviews/<id>/`
+- `DELETE /api/reviews/<id>/`
+
+### Base Info
+
+- `GET /api/base-info/`
+
+## Roles and Permissions
+
+- Customer users can create orders and reviews.
+- Business users can create offers and update the status of orders assigned to them.
+- Offer updates and deletion are restricted to the offer owner.
+- Order snapshot fields such as title, price, features, and users are read-only after creation.
+- Reviews keep their original reviewed business user after creation.
+
+## Validation Rules
+
+- Registrations use Django password validation.
+- Offers must include exactly one `basic`, one `standard`, and one `premium` tier.
+- Offer prices cannot be negative.
+- Delivery time must be at least one day.
+- Revisions must be `-1` for unlimited revisions or greater.
+- Reviews require a rating from 1 to 5.
+
+## Checks and Tests
+
+```bash
+python manage.py check
+python manage.py check --deploy
+python manage.py test
+```
+
+The test suite includes regression tests for the main permission and data-integrity rules.

@@ -21,9 +21,13 @@ else:
     print("Superuser already exists")
 
 if not User.objects.filter(username="andrey").exists():
-    User.objects.create_user(username="andrey", password="asdasd")
+    user = User.objects.create_user(username="andrey", password="asdasd")
+    user.profile.type = "customer"
+    user.profile.save()
     print("Guest 'andrey' created")
 if not User.objects.filter(username="kevin").exists():
-    User.objects.create_user(username="kevin", password="asdasd24")
+    user = User.objects.create_user(username="kevin", password="asdasd24")
+    user.profile.type = "business"
+    user.profile.save()
     print("Guest 'kevin' created")
 EOF
